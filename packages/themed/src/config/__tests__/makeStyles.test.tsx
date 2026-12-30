@@ -3,7 +3,6 @@ import { renderWithWrapper } from '../../../.ci/testHelper';
 import { makeStyles } from '../makeStyles';
 import Text from '../../Text';
 import { ThemeProps, useTheme } from '../ThemeProvider';
-import { StyleSheet } from 'react-native';
 import { describe, it, expect } from '@jest/globals';
 
 describe('useTheme()', () => {
@@ -35,10 +34,7 @@ describe('makeStyles()', () => {
       const styles = useStyles(props);
       return <Text testID="myComponent" style={styles.container} />;
     };
-    const useStyles = makeStyles<
-      StyleSheet.NamedStyles<any>,
-      { fullWidth: boolean }
-    >((theme, props) => ({
+    const useStyles = makeStyles((theme, props: { fullWidth: boolean }) => ({
       container: {
         backgroundColor: theme.colors.primary,
         width: props.fullWidth ? '100%' : 'auto',

@@ -1,11 +1,15 @@
 import { useMemo } from 'react';
-import { StyleSheet } from 'react-native';
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native';
 import { useTheme } from './ThemeProvider';
 import { Colors } from './colors';
 import { Theme } from './theme';
 
+type NamedStyles<T> = {
+  [P in keyof T]: ViewStyle | TextStyle | ImageStyle;
+};
+
 export const makeStyles =
-  <T extends StyleSheet.NamedStyles<T> | StyleSheet.NamedStyles<any>, V>(
+  <T extends NamedStyles<T> | NamedStyles<any>, V>(
     styles:
       | T
       | ((
